@@ -1,4 +1,4 @@
-# Incident diagnosis
+# SRE incident diagnosis
 
 An SRE agent that diagnoses production incidents and changes nothing.
 Someone mentions Tex in the incident channel, and it reads PagerDuty,
@@ -17,8 +17,8 @@ You need a Tex org and [Terraform](https://developer.hashicorp.com/terraform/ins
    Tex answers itself, so nothing reaches your systems:
 
    ```sh
-   git clone https://github.com/try-tex-ai/tex-incident-diagnosis
-   cd tex-incident-diagnosis
+   git clone https://github.com/try-tex-ai/tex-sre-incident-diagnosis
+   cd tex-sre-incident-diagnosis
    export TEX_API_KEY=...   # the token
    terraform init
    terraform apply
