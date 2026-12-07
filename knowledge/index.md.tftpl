@@ -1,0 +1,22 @@
+# SRE knowledge base
+
+What the incident-diagnosis agent reads first. The curator keeps it.
+
+## Services
+
+[services/README.md](services/README.md) says what a service page holds.
+
+%{ for s in services ~}
+- [${s.name}](services/${s.name}.md): ${s.about}
+%{ endfor ~}
+
+## Runbooks
+
+- [5xx spike](runbooks/5xx-spike.md)
+- [Latency](runbooks/latency.md)
+- [Database connections exhausted](runbooks/db-connections.md)
+
+## Incidents
+
+[incidents/README.md](incidents/README.md) says how an incident is filed.
+None yet.

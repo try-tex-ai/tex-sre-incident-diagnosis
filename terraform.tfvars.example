@@ -1,0 +1,22 @@
+# Start with the sample: the agent diagnoses an invented outage, and
+# nothing reaches your systems. Set it to false to use the tools below.
+sample = true
+
+# Mentions of Tex in this Slack channel, by members of your Tex org,
+# start a diagnosis, answered in the thread. Install Tex's Slack app in Settings, Slack, and /invite it.
+# incident_channel = "C0123ABCD"
+
+# Your own tools, once sample is false. Each MCP tool is connected for the
+# agent in Tex after apply: open it and press Connect on the agent's row.
+pagerduty    = true
+datadog_site = "datadoghq.com" # or datadoghq.eu, us3.datadoghq.com, ...; null for none
+sentry       = true
+
+# cloudwatch = {
+#   role   = "arn:aws:iam::123456789012:role/glen-tool-cloudwatch-read"
+#   region = "us-east-1"
+# }
+
+services = [
+  { name = "orders-api", owner = "Payments (#payments-oncall)", about = "Takes orders and charges cards." },
+]
