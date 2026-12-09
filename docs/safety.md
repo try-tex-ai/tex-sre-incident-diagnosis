@@ -21,7 +21,7 @@
   outage. Every answer from it says it is sample data, and the curator is told to file what it learns under `sample/`,
   apart from your services.
 - **Spend.** At most 50 sessions a day and 2M tokens a session
-  (`budget` in `main.tf`). The curator spends at most 2M tokens a day.
+  (`budget` in `main.tf`). The curator spends at most 2.5M tokens a day.
 - **The knowledge base is yours.** Its starting pages come from
   `knowledge/` and `services`. Once the curator or a person changes a
   page, a later `terraform apply` leaves it as it is, and removing it
