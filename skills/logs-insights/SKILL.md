@@ -16,7 +16,7 @@ under two hours and end the query with a `limit`. For example, the
 errors by message since 30 minutes before the symptom:
 
 ```sh
-SKILL_DIR/query.sh /harbor/checkout-api 2026-11-19T13:37:00Z 2026-11-19T14:20:00Z \
+SKILL_DIR/query.sh /acme/checkout-api 2026-11-19T13:37:00Z 2026-11-19T14:20:00Z \
   'filter @message like /ERROR|Exception|timed out/ | stats count(*) as n, min(@timestamp) as first by @message | sort n desc | limit 20'
 ```
 
@@ -26,4 +26,4 @@ query scanned. If the query fails or takes over 60 seconds,
 it says so and exits nonzero; narrow the window or the log group.
 
 Find a service's log groups with
-`aws logs describe-log-groups --log-group-name-prefix /harbor/`.
+`aws logs describe-log-groups --log-group-name-prefix /acme/`.

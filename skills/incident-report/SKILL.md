@@ -14,7 +14,7 @@ saw it. Mark the symptom's start.
 ```text
 21:30  deploy 2026.11.18-2: pool_size 40 -> 10              (deploys)
 14:00  db connections in use 10/10                          (Datadog db.connections.in_use)
-14:03  first "timed out waiting for a database connection"  (CloudWatch /harbor/checkout-api)
+14:03  first "timed out waiting for a database connection"  (CloudWatch /acme/checkout-api)
 14:07  ← symptom: 5xx above 2%, incident #4127 triggered    (PagerDuty)
 ```
 
