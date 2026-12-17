@@ -53,7 +53,41 @@ Leave a tool out with `pagerduty = false`, `sentry = false`,
 
 ## Sample
 
-SAMPLE: a real diagnosis of the sample incident goes here.
+The agent's answer to the message above, from a real run on 2026-12-17
+with `sample = true`. Acme Corp and its outage are invented; the
+diagnosis is the agent's. […] marks what we cut.
+
+> *This is sample data (an invented Acme Corp outage from Tex's demo tools).*
+>
+> **Timeline** (UTC)
+> ```text
+> 12-16 21:30  deploy 2026.12.16-2: pool_size 40 -> 10, statement_timeout 30s -> 10s   (deploys)
+> 13:40        DB connections 6/10, 1,210 req/min                    (Datadog db.connections.in_use, checkout.requests)
+> 13:50        DB connections 8/10, 1,480 req/min                    (Datadog)
+> 13:58:41     first "waited 1.2s for a database connection"         (CloudWatch /acme/checkout-api)
+> 14:00        DB connections 10/10; checkout-db-connections-high    (Datadog; CloudWatch alarm)
+> 14:03:12     first pool timeout + first POST /v1/checkout 503      (CloudWatch; Sentry CHECKOUT-API-8H2)
+> 14:05        p99 latency above 2s                                  (Datadog checkout-api p99 latency)
+> 14:06:30     charge succeeded but invoice write failed             (Sentry CHECKOUT-API-8H5)
+> 14:07        ← symptom: 5xx above 2%, incident #4127 triggered     (PagerDuty)
+> ```
+>
+> **Likely cause:** the DB connection pool is too small. Deploy 2026.12.16-2 cut it from 40 to 10. Traffic is normal for this time of day, and at 14:00 it needed more than 10 connections.
+>
+> - For: before the deploy, peak use at this hour was 24 connections. Now use is pinned at 10/10 from 14:00 (Datadog `db.connections.in_use`).
+> - For: the top error is `QueuePool limit of size 10 overflow 0 reached`, with 1,906 events on release 2026.12.16-2 (Sentry CHECKOUT-API-8H2).
+> - For: the 503s say "database unavailable" after waiting 5s for a connection (CloudWatch).
+> - For: the other suspects are healthy. Stripe errors are at 0.2% and its p99 is flat around 0.31s. DB CPU is 22%, host CPU and memory are fine, and all 6 of 6 hosts behind the load balancer are healthy.
+> - Against: nothing contradicts it. Request rate is 1,940/min, inside the normal range for this hour (1,800 to 2,100).
+>
+> **How sure:** confident.
+>
+> **Check next**
+> 1. **Customer impact:** 24 customers were charged but their invoice wasn't saved. The log says these were queued for retry (Sentry CHECKOUT-API-8H5). Check the retries go through once the pool recovers.
+> 2. **The fix:** it's someone's call to roll back 2026.12.16-2 or set pool_size back to about 40. Lee Park made that deploy for the new read replica. Before raising the pool, check checkout-db's `max_connections` can take 6 hosts × 40.
+> 3. **The other setting:** the same deploy cut statement_timeout from 30s to 10s. Look for queries that now hit the 10s limit, so it doesn't cause a second round of errors.
+>
+> […]
 
 ## How it works
 
